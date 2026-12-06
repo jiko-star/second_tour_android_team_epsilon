@@ -246,7 +246,7 @@ fun RequestFormScreen(
         if (state.sessionExpired) onSessionExpired()
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().imePadding()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -271,7 +271,6 @@ fun RequestFormScreen(
                 .weight(1f)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .imePadding()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
             FormField(

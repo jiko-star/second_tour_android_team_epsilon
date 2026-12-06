@@ -102,12 +102,14 @@ fun LoginScreen(container: AppContainer, sessionExpired: Boolean, onLoggedIn: ()
     val vm = containerViewModel { LoginViewModel(container) }
     val state = vm.state
 
-    LaunchedEffect(state.resume) {
-        if (state.resume) onLoggedIn()
+    val skipInput = state.resume && !sessionExpired
+
+    LaunchedEffect(skipInput) {
+        if (skipInput) onLoggedIn()
     }
 
     // Пока читаем сохранённый код, вход не показываем: при сохранённом коде он не должен мелькать.
-    if (!state.checked || state.resume) return
+    if (!state.checked || skipInput) return
 
     val codeValid = codeRegex.matches(state.code)
 
